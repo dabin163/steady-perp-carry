@@ -5,7 +5,7 @@ variance steeply and only pays above cash. So gross exposure stays near
 20% of equity, concentrated in BTC/ETH, each leg scaled by a 20-day
 trend filter (full weight above the 20-day mean, half below it, using
 CoinGecko daily closes). Run once a day; it rebalances any leg that has
-drifted more than 0.2% of equity from target, splitting each rebalance
+drifted more than 0.05% of equity from target, splitting each rebalance
 into orders of at most 1% of equity because a predicted.gg market
 order only fills up to the size shown near the best price. Every race
 order is tagged mf1.<commit8>.<n> with a counter persisted outside the
@@ -30,7 +30,7 @@ LEGS = {
     "NEAR-PERP.HYPERLIQUID": ("near", 0.01),
     "ZEC-PERP.HYPERLIQUID": ("zcash", 0.01),
 }
-DRIFT = 0.002      # rebalance when a leg is >0.2% of equity from target
+DRIFT = 0.0005     # rebalance when a leg is >0.05% of equity from target
 MAX_CHUNK = 0.01   # one order moves at most 1% of equity
 
 

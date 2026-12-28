@@ -42,6 +42,7 @@ def main():
         data=json.dumps(order).encode(),
         headers={
             "Content-Type": "application/json",
+            "User-Agent": "steady-perp-carry",
             "Authorization": "Bearer " + os.environ["CT_API_KEY"],
         },
         method="POST",
